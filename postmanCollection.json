@@ -1,0 +1,165 @@
+{
+    "info": {
+      "_postman_id": "YOUR-UNIQUE-ID-HERE",
+      "name": "Backend API Collection - All Controllers",
+      "description": "Collection of all available REST endpoints on localhost:5000 for authentication, user, and voting functionality.",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+      {
+        "name": "Send OTP",
+        "request": {
+          "method": "POST",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{ \"email\": \"test@example.com\" }" },
+          "url": { "raw": "http://localhost:5000/api/auth/send-otp", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "send-otp"] }
+        }
+      },
+      {
+        "name": "Register User",
+        "request": {
+          "method": "POST",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": {
+            "mode": "raw",
+            "raw": "{ \"firstName\": \"John\", \"lastName\": \"Doe\", \"email\": \"john@example.com\", \"voterId\": \"12345\", \"otp\": \"123456\", \"password\": \"password123\", \"role\": \"voter\" }"
+          },
+          "url": { "raw": "http://localhost:5000/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "register"] }
+        }
+      },
+      {
+        "name": "Login User",
+        "request": {
+          "method": "POST",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{ \"email\": \"john@example.com\", \"password\": \"password123\" }" },
+          "url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "login"] }
+        }
+      },
+      {
+        "name": "Logout User",
+        "request": {
+          "method": "POST",
+          "url": { "raw": "http://localhost:5000/api/auth/logout", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "logout"] }
+        }
+      },
+      {
+        "name": "Get My Profile",
+        "request": {
+          "method": "GET",
+          "url": { "raw": "http://localhost:5000/api/auth/me", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "me"] }
+        }
+      },
+      {
+        "name": "Reset Password Email",
+        "request": {
+          "method": "POST",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{ \"email\": \"john@example.com\" }" },
+          "url": { "raw": "http://localhost:5000/api/auth/reset-password-email", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "reset-password-email"] }
+        }
+      },
+      {
+        "name": "Reset Password",
+        "request": {
+          "method": "POST",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{ \"token\": \"YOUR_TOKEN_HERE\", \"password\": \"newpassword\" }" },
+          "url": { "raw": "http://localhost:5000/api/auth/reset-password", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "reset-password"] }
+        }
+      },
+      {
+        "name": "Update User Profile",
+        "request": {
+          "method": "PUT",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{ \"firstName\": \"John\", \"lastName\": \"Doe\", \"age\": 25, \"address\": \"Delhi\", \"mobileNumber\": \"9876543210\" }" },
+          "url": { "raw": "http://localhost:5000/api/user/update-profile", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "user", "update-profile"] }
+        }
+      },
+      {
+        "name": "Update Candidate Profile",
+        "request": {
+          "method": "PUT",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{ \"partyName\": \"My Party\", \"state\": \"Delhi\" }" },
+          "url": { "raw": "http://localhost:5000/api/user/update-candidate-profile", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "user", "update-candidate-profile"] }
+        }
+      },
+      {
+        "name": "Update User Profile Picture",
+        "request": {
+          "method": "PUT",
+          "header": [],
+          "url": { "raw": "http://localhost:5000/api/user/update-user-profile-picture", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "user", "update-user-profile-picture"] }
+        
+        }
+      },
+      {
+        "name": "Update Symbol",
+        "request": {
+          "method": "PUT",
+          "header": [],
+          "url": { "raw": "http://localhost:5000/api/user/update-symbol", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "user", "update-symbol"] }
+        }
+      },
+      {
+        "name": "Get All Candidates",
+        "request": {
+          "method": "GET",
+          "url": { "raw": "http://localhost:5000/api/vote/get-all-candidates", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "vote", "get-all-candidates"] }
+        }
+      },
+      {
+        "name": "Get Election Details",
+        "request": {
+          "method": "GET",
+          "url": { "raw": "http://localhost:5000/api/vote/get-election-details", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "vote", "get-election-details"] }
+        }
+      },
+      {
+        "name": "Create Election",
+        "request": {
+          "method": "POST",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{ \"electionName\": \"General Election\", \"start\": \"2025-11-03T08:00:00Z\", \"end\": \"2025-11-04T16:00:00Z\", \"stateId\": \"STATE_ID_HERE\" }" },
+          "url": { "raw": "http://localhost:5000/api/vote/create-election", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "vote", "create-election"] }
+        }
+      },
+      {
+        "name": "Add Candidate to Election",
+        "request": {
+          "method": "POST",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{ \"electionId\": \"ELECTION_ID_HERE\", \"candidateId\": \"CANDIDATE_ID_HERE\" }" },
+          "url": { "raw": "http://localhost:5000/api/vote/add-candidate-to-election", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "vote", "add-candidate-to-election"] }
+        }
+      },
+      {
+        "name": "Remove Candidate from Election",
+        "request": {
+          "method": "POST",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{ \"electionId\": \"ELECTION_ID_HERE\", \"candidateId\": \"CANDIDATE_ID_HERE\" }" },
+          "url": { "raw": "http://localhost:5000/api/vote/remove-candidate-from-election", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "vote", "remove-candidate-from-election"] }
+        }
+      },
+      {
+        "name": "Cast Vote",
+        "request": {
+          "method": "POST",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{ \"electionId\": \"ELECTION_ID_HERE\", \"candidateId\": \"CANDIDATE_ID_HERE\" }" },
+          "url": { "raw": "http://localhost:5000/api/vote/cast-vote", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "vote", "cast-vote"] }
+        }
+      },
+      {
+        "name": "Fetch State List",
+        "request": {
+          "method": "GET",
+          "url": { "raw": "http://localhost:5000/api/vote/fetch-state", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "vote", "fetch-state"] }
+        }
+      }
+    ]
+  }
+  
